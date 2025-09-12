@@ -14,6 +14,9 @@ importers:
       '@tanstack/react-query':
         specifier: ^5.86.0
         version: 5.86.0(react@19.1.0)
+      '@wagmi/core':
+        specifier: ^2.20.3
+        version: 2.20.3(@tanstack/query-core@5.86.0)(@types/react@19.1.12)(react@19.1.0)(typescript@5.9.2)(use-sync-external-store@1.4.0(react@19.1.0))(viem@2.37.3(bufferutil@4.0.9)(typescript@5.9.2)(utf-8-validate@5.0.10)(zod@3.22.4))
       next:
         specifier: 15.5.2
         version: 15.5.2(react-dom@19.1.0(react@19.1.0))(react@19.1.0)

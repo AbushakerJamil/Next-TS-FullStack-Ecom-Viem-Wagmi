@@ -1,10 +1,14 @@
 "use client"
-import AirDropForm from "@/component/AirDropFrom";
+// import AirDropForm from "@/component/AirDropFrom";
+// import { ProductList } from "@/component/ProductList";
+import HomePage from '@/component/Home'
 
 export default function Home() {
   return (
     <div>
-      <AirDropForm />
+      {/* <AirDropForm /> */}
+      {/* <ProductList /> */}
+      <HomePage />
     </div>
   )
 }

@@ -1,70 +1,149 @@
-* A 100% client-side UI for the Full-Stack TS-SmartContract-Projects contract.
+* Decentralized Marketplace
+A Web3 e-commerce platform built with Next.js, TypeScript, and Ethereum smart contracts. Buy products directly with cryptocurrency.
+Show Image Show Image
+ Features
 
-Full-Stack TS-SmartContract-Projects
-Welcome to the Full-Stack TypeScript Smart Contract Projects repository! This project is a comprehensive setup for building decentralized applications (dApps) using TypeScript, Next.js, and various libraries for smart contract interactions.
-Overview
-This project integrates a modern frontend with smart contract functionality, utilizing Next.js for the framework, TypeScript for type safety, and additional libraries for enhanced development experience and UI.
-1. Components Used
+ Smart Contract Payments - Secure ETH transactions
+ Interactive UI - Modern animations and responsive design
+ Wallet Integration - RainbowKit + Wagmi
+ Product Management - Browse, buy, track orders
+ Real-time Updates - Live stock and order sync
 
-Next.js: A React framework for server-side rendering and static site generation, providing a robust structure for the application.
+1. Tech Stack
 
-* TypeScript: Adds static types to JavaScript, improving developer experience and code quality.
- 1. RainbowKit: A React library for connecting wallets, enhancing user interaction with blockchain networks.
- 2. Wagmi: A collection of React Hooks for Ethereum, simplifying interactions with the Ethereum blockchain.
- 3. @tanstack/react-query: Manages server state and caching, ensuring efficient data fetching and synchronization.
- 4. @tailwindcss: A utility-first CSS framework for rapid UI development and responsive design.
- 5. Header: A custom component for the application header, providing navigation and branding.
- 6. InputField: A reusable input component for form handling and user input.
- 7. AirDropFrom: A component for managing airdrop-related functionalities.
- 8. Providers: A wrapper component that integrates Wagmi, RainbowKit, and QueryClientProvider for global state  .management.
+Frontend: Next.js 14, TypeScript, Tailwind CSS
+Web3: Wagmi, Viem, RainbowKit
+Blockchain: Ethereum Smart Contracts
 
--Installation-
+2. Quick Start
+Prerequisites
 
-2. Clone the repository:git clone https://github.com/AbushakerJamil/Next-TS-FullStack-Ecom-Viem-Wagmi.git
+Node.js 18+
+MetaMask or Web3 wallet
+Deployed smart contract
+
+Installation
+
+Clone & Install
+
+bash   git clone https://github.com/your-username/decentralized-marketplace.git
+   cd decentralized-marketplace
+   npm install
+
+Configure Contract
+
+typescript   // components/constants/index.ts
+   export const CONTRACT_ADDRESS = "0xYourContractAddress"
+   export const CONTRACT_ABI = [/* Your ABI */]
+
+Environment Setup
+
+bash   # .env.local
+   NEXT_PUBLIC_WALLETCONNECT_PROJECT_ID=your_project_id
+
+Run Development
+
+bash   npm run dev
+   # Open http://localhost:3000
+DMarket/
+├── frontend/
+│   ├── app/
+│   │   ├── components/
+│   │   │   ├── FloatingParticles.tsx
+│   │   │   ├── InteractiveButton.tsx
+│   │   │   ├── ProductCard.tsx
+│   │   │   ├── ProductCardSkeleton.tsx
+│   │   │   ├── ErrorMessage.tsx
+│   │   ├── page.tsx (Home.tsx)
+│   │   ├── products/page.tsx (Placeholder)
+│   │   ├── orders/page.tsx (Placeholder)
+│   │   ├── admin/page.tsx (Placeholder)
+│   │   ├── _document.tsx
+│   │   ├── globals.css
+│   │   ├── rainbowKitConfig.ts
+│   │   ├── constants.ts
+│   ├── public/
+│   │   ├── dmarket-favicon.ico
+│   │   ├── placeholder-product.jpg
+│   ├── package.json
+│   ├── tailwind.config.js
+│   ├── next.config.js
+├── backend/
+│   ├── src/
+│   │   ├── products/
+│   │   │   ├── products.module.ts
+│   │   │   ├── products.service.ts
+│   │   │   ├── products.controller.ts
+│   │   │   ├── products.entity.ts
+│   │   ├── orders/
+│   │   │   ├── orders.module.ts
+│   │   │   ├── orders.service.ts
+│   │   │   ├── orders.controller.ts
+│   │   │   ├── orders.entity.ts
+│   │   ├── app.module.ts
+│   │   ├── main.ts
+│   ├── package.json
+├── README.md
+🔧 Smart Contract Requirements
+Your contract needs these functions:
+solidityfunction products(uint256 id) external view returns (
+    uint256 id, string name, string category, 
+    string image, uint256 price, uint256 review, uint256 stock
+);
+function buy(uint256 id) external payable;
+function getOwner() external view returns (address);
+function ordersCount(address user) external view returns (uint256);
+function orders(address user, uint256 index) external view returns (
+    uint256 orderTime, Product product
+);
+ Usage
+Buyers
+
+Connect wallet → Browse products → Buy with ETH → View orders
+
+Owners
+
+Connect owner wallet → Access admin features (if implemented)
+
+4. Deployment
+Vercel (Recommended)
+bashnpm run build
+vercel --prod
+Add environment variables in Vercel dashboard.
+Other Platforms
+
+Build: npm run build
+Static Export: npm run build && npm run export
+
+* Core Functions
+ProductList Component:
+
+1. handleBuyProduct() - Purchase with ETH
+2. fetchProducts() - Load all products
+3. fetchUserOrders() - Get purchase history
+4. Wallet connection & owner detection
+5. Loading states & error handling
+
+Homepage Component:
+
+ Interactive animations & effects
+ Featured products display
+ Responsive design
+ Smart contract integration
+
+5. Known Issues
+
+MetaMask may need page refresh on first connect
+High gas fees on Ethereum mainnet (use testnet for development)
+
+# License
+MIT License - see LICENSE file.
+* => Contributing
+
+Fork repository
+Create feature branch: git checkout -b feature-name
+Commit changes: git commit -m 'Add feature'
+Push & create Pull Request
 
 
-3. Navigate to the project directory:cd full-stack-ts-smartcontract-projects
-
-
-4. Install dependencies:npm install
-
-
-5. Run the development server:npm run dev
-
-
-
--Scripts-
-
-dev: Starts the development server with next dev --turbo.
-build: Builds the application for production with next build --turbo.
-start: Starts the production server with next start.
-
-Dependencies
-
-- @rainbow-me/rainbowkit: ^2.2.4
-- @tanstack/react-query: ^5.86.0
-- next: ^15.5.2
-- react: ^19.1.6
-- react-dom: ^19.1.6
-- wagmi: ^2.37.3
-
-Dev Dependencies
-
-- @tailwindcss/postcss: ^4.0
-- @types/node: ^20
-- @types/react: ^19
-- @types/react-dom: ^19
-- tailwindcss: ^4.0
-- typescript: ^5
-
-Configuration
-
-RainbowKit Configuration: Defined in rainbowKitConfig.ts for wallet connectivity.
-Wagmi Configuration: Set up in wagmi.config.ts for Ethereum interactions.
-Environment Variables: Managed via .env.local for secure configuration.
-
-- Contributing - 
-Feel free to fork this repository, make improvements, and submit pull requests. Ensure you follow the project's coding standards and include tests where applicable.
-
-License
-This project is licensed under the MIT License - see the LICENSE.md file for details.
+Built with Next.js + Ethereum
